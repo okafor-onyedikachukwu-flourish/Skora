@@ -2,15 +2,18 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Tabs } from 'expo-router/tabs';
 import { Pressable, StyleSheet, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radius, space } from '../../components/theme';
 
 export default function TabsLayout() {
+  // Room for the phone's own buttons or gesture bar under the tabs (the app draws edge to edge).
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border, height: 64, paddingTop: 6 },
+        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border, height: 62 + insets.bottom, paddingTop: 6, paddingBottom: insets.bottom + 6 },
         tabBarLabelStyle: { fontSize: 12, fontWeight: '700' },
         headerTitleStyle: { color: colors.text, fontWeight: '700', fontSize: 20 },
         headerShadowVisible: false,

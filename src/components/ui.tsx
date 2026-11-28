@@ -15,6 +15,8 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { useSegments } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Photo as PhotoInfo } from '../lib/photos';
 import { Logo, PhotoStrip } from './Photo';
 import { colors, radius, space } from './theme';
@@ -31,10 +33,13 @@ export function Screen({
   refreshing?: boolean;
   onRefresh?: () => void;
 }) {
+  // Off the tabs, nothing sits under the page, so keep its end clear of the phone's own buttons.
+  const insets = useSafeAreaInsets();
+  const inTabs = useSegments()[0] === '(tabs)';
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
-        contentContainerStyle={styles.screen}
+        contentContainerStyle={[styles.screen, !inTabs && { paddingBottom: 48 + insets.bottom }]}
         keyboardShouldPersistTaps="handled"
         refreshControl={
           onRefresh ? (

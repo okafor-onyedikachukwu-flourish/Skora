@@ -213,6 +213,11 @@ function SettingsBody({ settings, justRestored, onRestored }: { settings: Settin
         </Text>
       </Card>
 
+      <SectionTitle>About</SectionTitle>
+      <Group>
+        <ListRow icon="sparkles-outline" title="Welcome page" subtitle="What Skora does and how it works" onPress={() => router.push('/about')} />
+      </Group>
+
       <Text style={{ fontSize: 12, color: colors.faint, textAlign: 'center', marginTop: space.lg }}>
         Skora{build ? ` · build ${build}` : ''} · your data stays on this phone
       </Text>

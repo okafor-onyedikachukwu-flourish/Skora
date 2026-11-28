@@ -5,6 +5,7 @@ import { setStatusBarStyle } from 'expo-status-bar';
 import { useCallback, type ReactNode } from 'react';
 import { PixelRatio, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 import { photoUri, type Photo as PhotoInfo } from '../lib/photos';
 import { colors, radius, space } from './theme';
 
@@ -143,12 +144,25 @@ export function PhotoStrip({ photo, height = 150, style }: { photo: PhotoInfo; h
 }
 
 /** The orange "S" mark beside the name. */
+/** Skora's app icon, drawn: an orange score ring with a white tick on indigo. */
+export function SkoraMark({ size = 40 }: { size?: number }) {
+  const c = 2 * Math.PI * 196;
+  return (
+    <Svg width={size} height={size} viewBox="0 0 1024 1024" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Rect width={1024} height={1024} rx={236} fill={colors.primary} />
+      <G transform="translate(512 512) scale(1.3) translate(-512 -512)">
+        <Circle cx={512} cy={512} r={196} fill="none" stroke="#FFFFFF" strokeOpacity={0.22} strokeWidth={58} />
+        <Circle cx={512} cy={512} r={196} fill="none" stroke={colors.accent} strokeWidth={58} strokeLinecap="round" strokeDasharray={`${c * 0.8} ${c}`} transform="rotate(-90 512 512)" />
+        <Path d="M422 517 L489 585 L614 450" fill="none" stroke="#FFFFFF" strokeWidth={62} strokeLinecap="round" strokeLinejoin="round" />
+      </G>
+    </Svg>
+  );
+}
+
 export function Logo({ size = 40, light }: { size?: number; light?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-      <View style={[styles.mark, { width: size, height: size, borderRadius: size * 0.3 }]}>
-        <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: size * 0.55 }}>S</Text>
-      </View>
+      <SkoraMark size={size} />
       <Text style={{ fontSize: size * 0.6, fontWeight: '800', color: light ? '#FFFFFF' : colors.text, letterSpacing: -0.5 }}>Skora</Text>
     </View>
   );
@@ -175,5 +189,4 @@ const styles = StyleSheet.create({
   photoCardTitle: { fontSize: 18, fontWeight: '700', color: colors.text },
   photoCardText: { fontSize: 14, color: colors.muted },
   chevron: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  mark: { backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
 });

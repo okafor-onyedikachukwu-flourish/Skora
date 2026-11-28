@@ -65,6 +65,7 @@ function RootNavigator() {
         <Stack.Screen name="exams/[id]/scores" options={{ title: 'Scores' }} />
         <Stack.Screen name="scripts/[id]" options={{ title: 'Script' }} />
         <Stack.Screen name="waiting" options={{ title: 'Kept for later' }} />
+        <Stack.Screen name="about" options={{ headerShown: false }} />
       </Stack.Protected>
     </Stack>
   );
